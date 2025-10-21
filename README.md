@@ -1,17 +1,16 @@
-# Qomenta AI Landing Page
+# Qomenta.ai Landing Page
 
-Modern, animated landing page for Qomenta AI - an AI-powered social media engagement automation platform.
+Modern, animated landing page for Qomenta.ai - AI-powered social media engagement automation.
 
-## Features
+## Design Features
 
-- Next.js 15 with App Router
-- TypeScript for type safety
-- Tailwind CSS for styling
-- Framer Motion for smooth scroll animations
-- Video background with parallax effects
+- **Deep charcoal background** (#0B0E17) with neon gradient accents
+- **Electric blue → violet → magenta gradient** system
+- **Framer Motion** scroll animations and parallax effects
+- **Glass morphism** UI elements with neon glow effects
+- **Inter font** for clean, professional typography
 - Fully responsive design
-- Glass morphism UI effects
-- Gradient animations
+- Smooth hover animations and transitions
 
 ## Getting Started
 
@@ -58,15 +57,34 @@ colors: {
 }
 ```
 
-### Content
+### Page Sections
 
-Modify the content in the component files:
-- `components/Hero.tsx` - Main hero section
-- `components/Features.tsx` - Feature cards
-- `components/HowItWorks.tsx` - Step-by-step process
-- `components/Testimonials.tsx` - Customer testimonials
-- `components/CTA.tsx` - Call-to-action section
-- `components/Footer.tsx` - Footer links
+The landing page includes 8 key sections:
+
+1. **Hero** (`components/Hero.tsx`) - Above-the-fold section with headline, subheadline, CTAs, and dashboard mockup
+2. **Why Qomenta** (`components/WhyQomenta.tsx`) - 3 feature cards highlighting core value props
+3. **Comment Flow** (`components/CommentFlow.tsx`) - 4-step visual workflow demonstration
+4. **Idea Generation** (`components/IdeaGeneration.tsx`) - Horizontal scrolling carousel of AI-generated content ideas
+5. **Analytics** (`components/Analytics.tsx`) - Dashboard mockup with engagement metrics and charts
+6. **Testimonials** (`components/Testimonials.tsx`) - Social proof from creators and agencies
+7. **Pricing** (`components/Pricing.tsx`) - 3-tier pricing cards (Free, Creator, Agency)
+8. **CTA** (`components/CTA.tsx`) - Final conversion section
+9. **Footer** (`components/Footer.tsx`) - Minimal footer with gradient line
+
+### Color Customization
+
+Edit the color scheme in `tailwind.config.ts`:
+
+```typescript
+colors: {
+  background: "#0B0E17",  // Deep charcoal
+  foreground: "#F2F3F8",  // Light text
+  muted: "#B0B5C3",       // Muted text
+  primary: "#007BFF",     // Electric blue
+  magenta: "#E100FF",     // Magenta
+  cyan: "#00E7FF",        // Cyan
+}
+```
 
 ## Tech Stack
 

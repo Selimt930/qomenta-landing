@@ -5,25 +5,28 @@ import { useRef } from 'react';
 
 const testimonials = [
   {
-    name: 'Sarah Johnson',
-    role: 'Social Media Manager',
-    company: 'TechFlow',
-    avatar: '👩‍💼',
-    content: 'Qomenta AI has completely transformed our engagement strategy. We went from spending 3 hours daily on commenting to just 20 minutes reviewing AI-generated suggestions.',
-  },
-  {
-    name: 'Marcus Chen',
+    name: 'Sarah Chen',
     role: 'Content Creator',
-    company: 'Independent',
-    avatar: '👨‍🎨',
-    content: 'The context analysis is incredible. Comments actually feel natural and relevant to the video content. My engagement rate increased by 340% in just 2 weeks.',
+    handle: '@sarahcreates',
+    avatar: '👩‍💼',
+    content: 'Went from 2K to 50K followers in 3 months. Qomenta helped me stay consistent with engagement.',
+    result: '+2,400% growth',
   },
   {
-    name: 'Emily Rodriguez',
+    name: 'Marcus Rodriguez',
+    role: 'Social Media Manager',
+    handle: '@marketingpro',
+    avatar: '👨‍💻',
+    content: 'Managing 20+ client accounts used to be impossible. Now I do it in half the time with better results.',
+    result: '18h saved/week',
+  },
+  {
+    name: 'Emily Thompson',
     role: 'Agency Owner',
-    company: 'Growth Labs',
-    avatar: '👩‍💻',
-    content: 'Managing 50+ client accounts used to be a nightmare. Now our team handles everything efficiently with the multi-platform dashboard and automation.',
+    handle: '@growthagency',
+    avatar: '👩‍🎨',
+    content: 'The ROI is insane. Clients love seeing their engagement metrics skyrocket month over month.',
+    result: '+340% engagement',
   },
 ];
 
@@ -41,37 +44,45 @@ export default function Testimonials() {
           transition={{ duration: 0.8 }}
         >
           <h2 className="text-4xl md:text-6xl font-bold mb-6">
-            Loved by <span className="gradient-text">creators & agencies</span>
+            Creators and brands
+            <br />
+            <span className="gradient-text">love Qomenta</span>
           </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Join thousands of social media professionals who trust Qomenta AI
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
             <motion.div
               key={index}
-              className="glass-effect p-8 rounded-2xl hover:bg-white/10 transition-all duration-300"
+              className="relative group"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.2 }}
-              whileHover={{ scale: 1.05 }}
             >
-              <div className="flex items-center mb-6">
-                <div className="text-5xl mr-4">{testimonial.avatar}</div>
-                <div>
-                  <div className="font-bold text-lg">{testimonial.name}</div>
-                  <div className="text-gray-400 text-sm">{testimonial.role}</div>
-                  <div className="text-indigo-400 text-sm">{testimonial.company}</div>
+              <div className="glass-effect p-8 rounded-2xl border border-primary/20 hover-glow h-full">
+                {/* Result badge */}
+                <div className="inline-block px-4 py-2 rounded-full text-xs font-bold mb-6 bg-gradient-to-r from-primary to-magenta">
+                  {testimonial.result}
+                </div>
+
+                {/* Quote */}
+                <p className="text-foreground mb-6 text-lg leading-relaxed italic">
+                  &ldquo;{testimonial.content}&rdquo;
+                </p>
+
+                {/* Author */}
+                <div className="flex items-center gap-4 pt-6 border-t border-muted/10">
+                  <div className="text-4xl">{testimonial.avatar}</div>
+                  <div>
+                    <div className="font-bold text-foreground">{testimonial.name}</div>
+                    <div className="text-sm text-muted">{testimonial.role}</div>
+                    <div className="text-sm text-primary">{testimonial.handle}</div>
+                  </div>
                 </div>
               </div>
-              <p className="text-gray-300 italic">&ldquo;{testimonial.content}&rdquo;</p>
-              <div className="mt-4 flex gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400">★</span>
-                ))}
-              </div>
+
+              {/* Glow effect */}
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/20 to-magenta/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-xl" />
             </motion.div>
           ))}
         </div>
